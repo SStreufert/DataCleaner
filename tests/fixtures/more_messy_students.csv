@@ -1,0 +1,16 @@
+First Name,Last Name,Age,GPA,Phone,Enrollment Year,Status
+Jerry,Springer,57,apple,+65-555-0102,,graduated
+Alice,Smith,22,3.8,+1-555-0101,2022,active
+Bob,Jones,,2.1,+1-555-0102,,active
+Carol,Williams,31,7.2,+1-555-0103,2020,inactive
+Dave,Brown,25,'3.9',+1-555-0104,2022,active
+Eve,Davis,-5,4.1,+1-555-0105,2023,active
+Frank,Miller,19,N/A,+1-555-0106,,inactive
+Grace,Wilson,28,3.2,+1-555-0107,2021,active
+Henry,Moore,,NULL,+1-555-0108,2020,active
+Ivy,Taylor,24,3.0,+1-555-0109,2022,active
+Jack,Anderson,30,2.8,+1-555-0110,2019,inactive
+Alice,Smith,22,3.8,+1-555-0101,2022,active
+Kevin,Thomas,27,3.5,+1-555-0111,2021,active
+Laura,Jackson,,2.4,+1-555-0112,,active
+Bob,Jones,,2.1,+1-555-0102,,active

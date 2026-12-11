@@ -1,0 +1,232 @@
+{
+  "metadata": {
+    "source_data_file": "messy_sales_transactions.csv",
+    "run_timestamp": "2026-12-08-13-38-30",
+    "input_data_dictionary_file": "",
+    "output_data_dictionary_file": "data_dictionary_2026-12-08-13-38-30.json",
+    "dictionary_status": "new"
+  },
+  "profiles": {
+    "OrderID": {
+      "source_name": "OrderID",
+      "standardized_name": "order_id",
+      "description": "from ORDERS table",
+      "data_type": "integer",
+      "source_data_type": "int64",
+      "constraints": {
+        "min_value": null,
+        "max_value": null,
+        "regex": null,
+        "allowed_values": null
+      },
+      "transformations": []
+    },
+    "OrderDate": {
+      "source_name": "OrderDate",
+      "standardized_name": "order_date",
+      "description": "from ORDERS table; represents the date the order was actually placed (not when the order was opened)",
+      "data_type": "datetime",
+      "source_data_type": "str",
+      "constraints": {
+        "min_value": null,
+        "max_value": null,
+        "regex": null,
+        "allowed_values": null
+      },
+      "transformations": [
+        {
+          "type": "convert_type",
+          "params": {
+            "data_type": "datetime"
+          },
+          "conditions": [],
+          "origin": ""
+        }
+      ]
+    },
+    "CustomerID": {
+      "source_name": "CustomerID",
+      "standardized_name": "customer_id",
+      "description": "from CUSTOMERS table; assigned from the unique combination of company name + billing address",
+      "data_type": "string",
+      "source_data_type": "str",
+      "constraints": {
+        "min_value": null,
+        "max_value": null,
+        "regex": null,
+        "allowed_values": null
+      },
+      "transformations": [
+        {
+          "type": "trim",
+          "params": {},
+          "conditions": [],
+          "origin": ""
+        },
+        {
+          "type": "change_case",
+          "params": {
+            "mode": "title"
+          },
+          "conditions": [],
+          "origin": ""
+        },
+        {
+          "type": "fill_null",
+          "params": {
+            "strategy": "value",
+            "value": "UNKNOWN"
+          },
+          "conditions": [],
+          "origin": ""
+        },
+        {
+          "type": "map_values",
+          "params": {
+            "mapping": {
+              "999": "UNKNOWN"
+            }
+          },
+          "conditions": [],
+          "origin": ""
+        }
+      ]
+    },
+    "CustomerName": {
+      "source_name": "CustomerName",
+      "standardized_name": "customer_name",
+      "description": "from CUSTOMERS table; legal company name",
+      "data_type": "string",
+      "source_data_type": "str",
+      "constraints": {
+        "min_value": null,
+        "max_value": null,
+        "regex": null,
+        "allowed_values": null
+      },
+      "transformations": [
+        {
+          "type": "trim",
+          "params": {},
+          "conditions": [],
+          "origin": ""
+        },
+        {
+          "type": "change_case",
+          "params": {
+            "mode": "title"
+          },
+          "conditions": [],
+          "origin": ""
+        }
+      ]
+    },
+    "ProductName": {
+      "source_name": "ProductName",
+      "standardized_name": "product_name",
+      "description": "from PRODUCT table; ",
+      "data_type": "string",
+      "source_data_type": "str",
+      "constraints": {
+        "min_value": null,
+        "max_value": null,
+        "regex": null,
+        "allowed_values": null
+      },
+      "transformations": [
+        {
+          "type": "trim",
+          "params": {},
+          "conditions": [],
+          "origin": ""
+        },
+        {
+          "type": "change_case",
+          "params": {
+            "mode": "title"
+          },
+          "conditions": [],
+          "origin": ""
+        }
+      ]
+    },
+    "Quantity": {
+      "source_name": "Quantity",
+      "standardized_name": "quantity",
+      "description": "from ORDERS table; ",
+      "data_type": "integer",
+      "source_data_type": "float64",
+      "constraints": {
+        "min_value": "0",
+        "max_value": null,
+        "regex": null,
+        "allowed_values": null
+      },
+      "transformations": [
+        {
+          "type": "set_range",
+          "params": {
+            "min": "0",
+            "min_policy": "null"
+          },
+          "conditions": [],
+          "origin": ""
+        },
+        {
+          "type": "drop_null",
+          "params": {},
+          "conditions": [],
+          "origin": ""
+        }
+      ]
+    },
+    "UnitPrice": {
+      "source_name": "UnitPrice",
+      "standardized_name": "unit_price",
+      "description": "from ORDERS table; in USD ($)",
+      "data_type": "float",
+      "source_data_type": "float64",
+      "constraints": {
+        "min_value": null,
+        "max_value": null,
+        "regex": null,
+        "allowed_values": null
+      },
+      "transformations": []
+    },
+    "Region": {
+      "source_name": "Region",
+      "standardized_name": "region",
+      "description": "from CUSTOMERS table; based on billing address (not on the ship to address)",
+      "data_type": "string",
+      "source_data_type": "str",
+      "constraints": {
+        "min_value": null,
+        "max_value": null,
+        "regex": null,
+        "allowed_values": null
+      },
+      "transformations": [
+        {
+          "type": "trim",
+          "params": {},
+          "conditions": [],
+          "origin": ""
+        },
+        {
+          "type": "change_case",
+          "params": {
+            "mode": "title"
+          },
+          "conditions": [],
+          "origin": ""
+        }
+      ]
+    }
+  },
+  "config": {
+    "remove_duplicates": true,
+    "standardize_column_names": true,
+    "auto_type_coercion": false
+  }
+}

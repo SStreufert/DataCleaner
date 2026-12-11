@@ -1,0 +1,17 @@
+OrderID,OrderDate,CustomerID,CustomerName,ProductName,Quantity,UnitPrice,Region
+1001,2025-01-15,C-1024,Acme Corp,widget,5,19.99,West
+1002,01/22/25,C-1025,Globex,Widget,3,49.50,East
+1003,15-Feb-2025,999,Initech,WIDGET,-2,29.99,West
+1004,2025-02-18,C-1026,Umbrella Ltd,gizmo,10,5.75,North
+1005,03/05/25,N/A,Globex,gizmo,7,,South
+1006,2025-03-09,C-1027,Stark Industries,GIZMO,4,5.75,
+1007,18-Mar-2025,C-1024,Acme Corp,widget ,5,19.99,West
+1008,2025-03-21,C-1028,Weyland Corp,doohickey,2,199.00,East
+1009,04/02/25,999,Initech,doohickey,1,199.00,West
+1010,2025-04-10,C-1025,Globex,widget,6,17.50,North
+1011,22-Apr-2025,N/A,Umbrella Ltd,GIZMO,-1,5.75,South
+1012,2025-04-25,C-1029,Tyrell Inc,gizmo,8,5.75,East
+1013,05/06/25,C-1030,Cyberdyne,widget,,12.25,West
+1014,2025-05-12,C-1027,Stark Industries,doohickey,3,189.00,North
+1003,15-Feb-2025,999,Initech,WIDGET,-2,29.99,West
+1010,2025-04-10,C-1025,Globex,widget,6,17.50,North

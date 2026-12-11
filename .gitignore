@@ -1,0 +1,45 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# Test and coverage artifacts
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Type checking
+.mypy_cache/
+
+# Ruff
+.ruff_cache/
+
+# Local tooling & agent artifacts (reinstallable, not project code)
+.agents/
+.opencode/
+.playwright-mcp/
+graphify-out/
+skills-lock.json
+
+# Scratch & working docs (interim material, not for the public repo)
+.scratch/
+PROPOSED_CHANGES.md
+UI-Redesign.md
+UX-IMPROVEMENTS.md
+architecture-review-*.html
+
+# OS / IDE / app cache hygiene
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.streamlit/secrets.toml

@@ -1,0 +1,76 @@
+---
+title: DataCleaner High-Level Architecture
+---
+flowchart TB
+    %% ============ Ingestion ============
+    subgraph ING["Ingestion"]
+        direction LR
+        UPLOAD["Multi-format file upload<br/>ui/upload.py<br/>(CSV, Excel, Parquet, JSON)"]
+        DICTUP["Data dictionary upload / merge<br/>ui/dictionary_io.py<br/>(JSON)"]
+    end
+
+    %% ============ Streamlit UI ============
+    subgraph SUI["Streamlit UI"]
+        direction TB
+        APP["StreamlitUI single-page app<br/>ui/streamlit_app.py, ui/app.py"]
+        PANELS["Column context panels and bulk apply<br/>ui/panels.py, ui/transforms_ui.py"]
+        PROFILE["Column profiling and rule suggestions<br/>core/column_profiling.py, core/suggestions.py"]
+        RUNNER["Preview and final-run orchestration<br/>ui/runner.py<br/>(cached preview, impact and summary stats)"]
+    end
+
+    %% ============ Core Pipeline ============
+    subgraph CORE["Core Pipeline"]
+        direction TB
+        DICT["DataDictionary<br/>core/data_dictionary.py<br/>Pydantic-validated source of truth:<br/>profiles, constraints, ordered transformations"]
+        PIPE["CleaningPipeline<br/>core/pipeline.py<br/>(ordered PipelineStep execution)"]
+        STEPS["PipelineStep chain — core/steps.py<br/>1. StandardizedColumnName<br/>2. EditDescriptions<br/>3. TransformationStep<br/>4. Duplicate"]
+        TMODEL["Transformation and Condition model<br/>core/transformations.py<br/>cell-level, condition-guarded operations;<br/>type conversion and validate_* constraint<br/>checks run as transformations (ADR 0002)"]
+        ADAPTER["EngineAdapter protocol — core/execution.py<br/>delegates to PandasAdapter<br/>adapters/pandas_adapter.py<br/>(DuckDB planned)"]
+    end
+
+    %% ============ Reporting & Artifacts ============
+    subgraph ART["Reporting and Artifacts"]
+        direction TB
+        AUDIT["AuditTrail — core/steps.py<br/>(cell-level record of every change)"]
+        REPORT["Report — core/report.py<br/>(run metrics, distributions, warnings)<br/>generated separately from execution (ADR 0001)"]
+        EXPORT["Artifact serialization and ZIP<br/>ui/artifacts.py"]
+        OUT1["Cleaned data<br/>(CSV / Excel / Parquet / JSON)"]
+        OUT2["Data dictionary<br/>(JSON)"]
+        OUT3["Run report<br/>(JSON)"]
+        OUT4["Audit trail<br/>(JSON)"]
+    end
+
+    %% ============ Data flow ============
+    UPLOAD -- "raw DataFrame" --> APP
+    APP --> PANELS
+    PANELS -- "rule edits" --> DICT
+    PROFILE -- "profiles and suggestions" --> DICT
+    DICTUP -- "dictionary JSON" --> DICT
+    DICT -. "column rules for editing" .-> PANELS
+    APP -- "preview / generate final results" --> RUNNER
+    RUNNER -- "builds pipeline, adds steps" --> PIPE
+    PIPE --> STEPS
+    DICT -- "drives transformations" --> STEPS
+    STEPS -- "column operations" --> ADAPTER
+    STEPS -- "records every change" --> AUDIT
+    PIPE -- "CleanedData" --> RUNNER
+    AUDIT -- "validate_* violations" --> REPORT
+    RUNNER -- "cleaned frame, dictionary, applied steps" --> REPORT
+    RUNNER -- "cleaned data and audit trail" --> EXPORT
+    REPORT -- "report" --> EXPORT
+    DICT -- "saved rule set" --> EXPORT
+    EXPORT --> OUT1
+    EXPORT --> OUT2
+    EXPORT --> OUT3
+    EXPORT --> OUT4
+
+    classDef ingestion fill:#DBEAFE,stroke:#1D4ED8,color:#1E3A8A
+    classDef ui fill:#DCFCE7,stroke:#15803D,color:#14532D
+    classDef core fill:#FEF3C7,stroke:#B45309,color:#78350F
+    classDef report fill:#F3E8FF,stroke:#7E22CE,color:#581C87
+    classDef output fill:#F1F5F9,stroke:#475569,color:#0F172A
+    class UPLOAD,DICTUP ingestion
+    class APP,PANELS,PROFILE,RUNNER ui
+    class DICT,PIPE,STEPS,TMODEL,ADAPTER core
+    class AUDIT,REPORT,EXPORT report
+    class OUT1,OUT2,OUT3,OUT4 output

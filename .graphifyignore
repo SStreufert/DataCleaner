@@ -1,0 +1,7 @@
+# Ignore standard noise and your skills folder
+.agents/
+.git/
+node_modules/
+skills/
+.claude/skills/
+graphify-out/
